@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Kitty Valentine 💖</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(135deg,#ffb6c1,#ffe4e1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Floating Kitty */
+.kitty{
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    width:90px;
+    animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:380px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.section{ display:none; }
+.section.active{ display:block; }
+
+h1{ color:#ff69b4; }
+p{ font-size:17px; line-height:1.6; }
+
+button{
+    padding:12px 22px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    margin:10px;
+    cursor:pointer;
+}
+#yes{ background:#ff69b4; color:white; }
+#no{ background:#ddd; position:absolute; }
+
+/* Gifts */
+.gifts{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+.gift{
+    height:110px;
+    background:#ff69b4;
+    border-radius:20px;
+    font-size:40px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+}
+
+/* Gift messages */
+.gift-msg{
+    display:none;
+    margin-top:12px;
+    padding:12px;
+    background:#fff0f5;
+    border-radius:15px;
+    font-size:16px;
+    color:#c2185b;
+}
+
+.next{
+    background:#ff69b4;
+    color:white;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🐱 Hello Kitty Character -->
+<img src="kitty.png" class="kitty" alt="Hello Kitty">
+
+<!-- 💌 PAGE 1 -->
+<div class="card section active" id="page1">
+    <h1>🎀 Hello Kitty 🎀</h1>
+    <p>Will you be my Valentine? 💖</p>
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<!-- 🎁 PAGE 2 -->
+<div class="card section" id="page2">
+    <h1>🎁 Gifts Just for You 💖</h1>
+
+    <div class="gifts">
+        <div class="gift" onclick="openGift(1)">🎁</div>
+        <div class="gift" onclick="openGift(2)">🎁</div>
+        <div class="gift" onclick="openGift(3)">🎁</div>
+        <div class="gift" onclick="openGift(4)">🎁</div>
+    </div>
+
+    <div class="gift-msg" id="g1">You are the cutest part of my life 🥺💖</div>
+    <div class="gift-msg" id="g2">My heart feels calm whenever I think of you 💌✨</div>
+    <div class="gift-msg" id="g3">I promise care, honesty & respect 🌹🤍</div>
+    <div class="gift-msg" id="g4">You are special, precious & deeply loved 🐱💕</div>
+
+    <button class="next" onclick="goFinal()">Next 💗</button>
+</div>
+
+<!-- 💖 PAGE 3 -->
+<div class="card section" id="page3">
+    <h1>For You, Tanishka 💖</h1>
+    <p>
+    I know trusting someone isn’t easy for you 🫂  
+    Your past hurt you, and that matters 💔  
+    <br><br>
+    I’m different — calm, honest, patient 😌  
+    No drama, no fake promises 🙅‍♂️  
+    Just respect, effort & care 💖  
+    <br><br>
+    Let’s start slow… with a smile 😊  
+    And maybe a little **yes** 😜✨
+    </p>
+    <h2 style="color:#ff1493;">Will you say yes? 💞</h2>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+
+// 🎵 start music on first tap
+document.body.addEventListener("click",()=>{
+    music.play();
+},{ once:true });
+
+// 🙈 NO button runs
+function moveNo(){
+    noBtn.style.left = Math.random()*(window.innerWidth-120)+"px";
+    noBtn.style.top = Math.random()*(window.innerHeight-80)+"px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES → gifts
+yesBtn.onclick = ()=>{
+    page1.classList.remove("active");
+    page2.classList.add("active");
+};
+
+// gifts
+function openGift(n){
+    document.getElementById("g"+n).style.display="block";
+}
+
+// final page
+function goFinal(){
+    page2.classList.remove("active");
+    page3.classList.add("active");
+}
+</script>
+
+</body>
+</html>
